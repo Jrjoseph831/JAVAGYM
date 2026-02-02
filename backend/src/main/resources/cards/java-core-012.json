@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-012",
+  "title": "Find by email with Optional",
+  "description": "Search a list with a stream pipeline and return the first match as an Optional. Normalize email comparison and validate inputs.",
+  "exampleSnippet": "package com.javagym.cards.java_core_012;\n\nimport java.util.List;\nimport java.util.Locale;\nimport java.util.Objects;\nimport java.util.Optional;\nimport java.util.UUID;\n\npublic final class OptionalFindCard {\n\n  public record User(UUID id, String email) {}\n\n  public static Optional<User> findByEmail(List<User> users, String email) {\n    if (users == null || email == null || email.isBlank()) {\n      throw new IllegalArgumentException(\"invalid inputs\");\n    }\n\n    String needle = email.trim().toLowerCase(Locale.ROOT);\n    return users.stream()\n        .filter(Objects::nonNull)\n        .filter(user -> user.email() != null)\n        .filter(user -> user.email().trim().toLowerCase(Locale.ROOT).equals(needle))\n        .findFirst();\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_012/OptionalFindCard.java",
+      "content": "package com.javagym.cards.java_core_012;\n\nimport java.util.*;\n\npublic final class OptionalFindCard {\n\n  public record User(UUID id, String email) {}\n\n  public static Optional<User> findByEmail(List<User> users, String email) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.78 },
+  "testClass": "com.javagym.cards.java_core_012.OptionalFindCardTest"
+}
+

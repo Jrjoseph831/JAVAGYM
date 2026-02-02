@@ -1,0 +1,12 @@
+.runlogs/
+
+# Backend
+backend/target/
+backend/.grader-cache/
+backend/.java-gym/
+backend/.jdk21/
+backend/src/main/resources/grader-template/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,33 @@
+{
+  "cardId": "java-core-003",
+  "title": "Find multiples of N",
+  "description": "Filter a list by a divisor with clear validation. Return an unmodifiable result to prevent accidental mutation.",
+  "exampleSnippet": "package com.javagym.cards.java_core_003;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic final class MultipleFilterCard {\n  public static List<Integer> filterMultiples(List<Integer> numbers, int divisor) {\n    if (numbers == null || divisor == 0) {\n      throw new IllegalArgumentException(\"invalid inputs\");\n    }\n\n    List<Integer> out = new ArrayList<>();\n    for (Integer n : numbers) {\n      if (n % divisor == 0) {\n        out.add(n);\n      }\n    }\n\n    return List.copyOf(out);\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_003/MultipleFilterCard.java",
+      "content": "package com.javagym.cards.java_core_003;\n\nimport java.util.*;\n\npublic final class MultipleFilterCard {\n  public static List<Integer> filterMultiples(List<Integer> numbers, int divisor) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_003.MultipleFilterCardTest",
+  "rules": {
+    "requiredAny": [
+      ["Collections.unmodifiableList", "List.copyOf"],
+      ["for (", "stream()"],
+      ["%", "remainder"]
+    ],
+    "requiredAll": [
+      "IllegalArgumentException"
+    ],
+    "forbidden": [
+      "System.exit",
+      "Runtime.getRuntime"
+    ],
+    "notes": {
+      "requiredAny": "Return an unmodifiable list, use a loop or stream to filter, and check divisibility.",
+      "requiredAll": "Throw IllegalArgumentException for invalid inputs.",
+      "forbidden": "Do not use process/system escape hatches."
+    }
+  }
+}

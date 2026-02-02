@@ -1,0 +1,26 @@
+package com.javagym.backend.model.workout;
+
+public record WorkoutStateDto(
+    String sectionId,
+    String packId,
+    String packStatus,
+    String mode,
+    int cardIndex,
+    int totalCards,
+    String packTitle,
+    int finisherNeeded,
+    int finisherPasses,
+    boolean finisherActive,
+    int finisherIndex,
+    int finisherTotal,
+    int attempts,
+    int fails,
+    long bestMs,
+    long avgMs,
+    String sectionTestStatus,
+    int sectionTestIndex,
+    int sectionTestTotal,
+    int remedialIndex,
+    int remedialTotal,
+    String nextPackId,
+    String nextPackTitle) {}

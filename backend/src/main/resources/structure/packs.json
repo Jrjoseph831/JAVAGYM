@@ -1,0 +1,32 @@
+[
+  {
+    "packId": "java-basics",
+    "sectionId": "java-foundations",
+    "title": "Basics",
+    "order": 1,
+    "description": "Core reps: validation, branching, and clean small utilities.",
+    "cardIds": ["java-core-001", "java-core-003", "java-core-004", "java-core-005", "java-core-006"],
+    "finisherCount": 2,
+    "targetSeconds": 60
+  },
+  {
+    "packId": "java-collections",
+    "sectionId": "java-foundations",
+    "title": "Collections + Flows",
+    "order": 2,
+    "description": "Transform collections with consistent validation and clean output shapes.",
+    "cardIds": ["java-core-007", "java-core-008", "java-core-009"],
+    "finisherCount": 2,
+    "targetSeconds": 75
+  },
+  {
+    "packId": "java-intermediate",
+    "sectionId": "java-foundations",
+    "title": "Intermediate",
+    "order": 3,
+    "description": "Parsing, retries, and Optional-driven lookups.",
+    "cardIds": ["java-core-010", "java-core-011", "java-core-012"],
+    "finisherCount": 2,
+    "targetSeconds": 90
+  }
+]

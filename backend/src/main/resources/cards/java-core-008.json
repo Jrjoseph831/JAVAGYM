@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-008",
+  "title": "Group by first letter",
+  "description": "Normalize and group strings by their first letter. Freeze the result: each list unmodifiable and the map unmodifiable.",
+  "exampleSnippet": "package com.javagym.cards.java_core_008;\n\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic final class GroupByFirstLetterCard {\n  public static Map<Character, List<String>> groupByFirstLetter(List<String> words) {\n    if (words == null) {\n      throw new IllegalArgumentException(\"words must not be null\");\n    }\n\n    Map<Character, List<String>> out = new HashMap<>();\n    for (String word : words) {\n      if (word == null) {\n        continue;\n      }\n      String trimmed = word.trim();\n      if (trimmed.isEmpty()) {\n        continue;\n      }\n      char key = Character.toLowerCase(trimmed.charAt(0));\n      out.computeIfAbsent(key, ignored -> new ArrayList<>()).add(trimmed);\n    }\n\n    Map<Character, List<String>> frozen = new HashMap<>();\n    for (Map.Entry<Character, List<String>> entry : out.entrySet()) {\n      frozen.put(entry.getKey(), List.copyOf(entry.getValue()));\n    }\n    return Map.copyOf(frozen);\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_008/GroupByFirstLetterCard.java",
+      "content": "package com.javagym.cards.java_core_008;\n\nimport java.util.*;\n\npublic final class GroupByFirstLetterCard {\n  public static Map<Character, List<String>> groupByFirstLetter(List<String> words) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_008.GroupByFirstLetterCardTest"
+}
+

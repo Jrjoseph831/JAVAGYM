@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-005",
+  "title": "Safely parse an int with a default",
+  "description": "Parse an integer defensively: trim, handle blank/null, and fall back on invalid input. Keep it small and readable.",
+  "exampleSnippet": "package com.javagym.cards.java_core_005;\n\npublic final class SafeParseIntCard {\n  public static int parseOrDefault(String s, int defaultValue) {\n    if (s == null) {\n      return defaultValue;\n    }\n    String trimmed = s.trim();\n    if (trimmed.isEmpty()) {\n      return defaultValue;\n    }\n    try {\n      return Integer.parseInt(trimmed);\n    } catch (NumberFormatException e) {\n      return defaultValue;\n    }\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_005/SafeParseIntCard.java",
+      "content": "package com.javagym.cards.java_core_005;\n\npublic final class SafeParseIntCard {\n  public static int parseOrDefault(String s, int defaultValue) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_005.SafeParseIntCardTest"
+}
+

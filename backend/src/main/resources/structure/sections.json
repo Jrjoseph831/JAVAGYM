@@ -1,0 +1,8 @@
+[
+  {
+    "sectionId": "java-foundations",
+    "title": "Java Foundations",
+    "order": 1,
+    "description": "Core syntax and patterns you'll rely on across Java codebases."
+  }
+]

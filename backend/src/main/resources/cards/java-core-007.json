@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-007",
+  "title": "Unique sorted integers",
+  "description": "Return unique integers sorted ascending with a stream pipeline. Treat validation as part of the pattern.",
+  "exampleSnippet": "package com.javagym.cards.java_core_007;\n\nimport java.util.List;\n\npublic final class UniqueSortedCard {\n  public static List<Integer> uniqueSorted(List<Integer> numbers) {\n    if (numbers == null) {\n      throw new IllegalArgumentException(\"numbers must not be null\");\n    }\n    return numbers.stream().distinct().sorted().toList();\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_007/UniqueSortedCard.java",
+      "content": "package com.javagym.cards.java_core_007;\n\nimport java.util.*;\n\npublic final class UniqueSortedCard {\n  public static List<Integer> uniqueSorted(List<Integer> numbers) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_007.UniqueSortedCardTest"
+}
+

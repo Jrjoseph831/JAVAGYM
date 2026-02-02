@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-004",
+  "title": "Clamp an int into a range",
+  "description": "Clamp a value between min and max with clear validation. Keep the branching explicit and predictable.",
+  "exampleSnippet": "package com.javagym.cards.java_core_004;\n\npublic final class ClampIntCard {\n  public static int clamp(int value, int min, int max) {\n    if (min > max) {\n      throw new IllegalArgumentException(\"min must be <= max\");\n    }\n    if (value < min) {\n      return min;\n    }\n    if (value > max) {\n      return max;\n    }\n    return value;\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_004/ClampIntCard.java",
+      "content": "package com.javagym.cards.java_core_004;\n\npublic final class ClampIntCard {\n  public static int clamp(int value, int min, int max) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_004.ClampIntCardTest"
+}
+

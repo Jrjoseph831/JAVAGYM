@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-010",
+  "title": "Parse money input",
+  "description": "Parse a simple money format into a typed record. Validate format, currency, and amount rules explicitly.",
+  "exampleSnippet": "package com.javagym.cards.java_core_010;\n\nimport java.math.BigDecimal;\nimport java.util.Currency;\nimport java.util.Locale;\n\npublic final class MoneyParseCard {\n\n  public record Money(Currency currency, BigDecimal amount) {}\n\n  public static Money parseMoney(String input) {\n    if (input == null || input.isBlank()) {\n      throw new IllegalArgumentException(\"input must not be blank\");\n    }\n\n    String trimmed = input.trim();\n    String[] parts = trimmed.split(\"\\\\s+\");\n    if (parts.length != 2) {\n      throw new IllegalArgumentException(\"invalid format\");\n    }\n\n    Currency currency;\n    try {\n      currency = Currency.getInstance(parts[0].toUpperCase(Locale.ROOT));\n    } catch (IllegalArgumentException e) {\n      throw new IllegalArgumentException(\"invalid currency\", e);\n    }\n\n    BigDecimal amount;\n    try {\n      amount = new BigDecimal(parts[1]);\n    } catch (NumberFormatException e) {\n      throw new IllegalArgumentException(\"invalid amount\", e);\n    }\n\n    if (amount.scale() > 2) {\n      throw new IllegalArgumentException(\"amount has too many decimals\");\n    }\n    if (amount.compareTo(BigDecimal.ZERO) < 0) {\n      throw new IllegalArgumentException(\"amount must be >= 0\");\n    }\n\n    return new Money(currency, amount);\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_010/MoneyParseCard.java",
+      "content": "package com.javagym.cards.java_core_010;\n\nimport java.util.*;\n\npublic final class MoneyParseCard {\n\n  public record Money(Currency currency, java.math.BigDecimal amount) {}\n\n  public static Money parseMoney(String input) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.78 },
+  "testClass": "com.javagym.cards.java_core_010.MoneyParseCardTest"
+}
+

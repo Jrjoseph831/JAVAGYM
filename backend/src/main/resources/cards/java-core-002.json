@@ -1,0 +1,33 @@
+{
+  "cardId": "java-core-002",
+  "title": "Count vowels quickly",
+  "description": "Count vowels in a string in a straightforward pass. Normalize case and fail fast on null input.",
+  "exampleSnippet": "package com.javagym.cards.java_core_002;\n\nimport java.util.*;\n\npublic final class VowelCounterCard {\n  public static int countVowels(String input) {\n    if (input == null) {\n      throw new IllegalArgumentException(\"input must not be null\");\n    }\n\n    int count = 0;\n    for (int i = 0; i < input.length(); i++) {\n      char c = Character.toLowerCase(input.charAt(i));\n      if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n        count++;\n      }\n    }\n    return count;\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_002/VowelCounterCard.java",
+      "content": "package com.javagym.cards.java_core_002;\n\nimport java.util.*;\n\npublic final class VowelCounterCard {\n  public static int countVowels(String input) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_002.VowelCounterCardTest",
+  "rules": {
+    "requiredAny": [
+      ["for (", "stream()"],
+      ["Character.toLowerCase", "toLowerCase()"]
+    ],
+    "requiredAll": [
+      "IllegalArgumentException"
+    ],
+    "forbidden": [
+      "System.exit",
+      "Runtime.getRuntime"
+    ],
+    "notes": {
+      "requiredAny": "Use either a loop or a stream, and normalize case before checking vowels.",
+      "requiredAll": "Throw IllegalArgumentException for invalid inputs.",
+      "forbidden": "Do not use process/system escape hatches."
+    }
+  }
+}
+

@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-006",
+  "title": "Join non-blank strings",
+  "description": "Trim and filter input parts, then join with a delimiter. Fail fast on invalid arguments and keep output deterministic.",
+  "exampleSnippet": "package com.javagym.cards.java_core_006;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic final class StringJoinCard {\n  public static String joinNonBlank(List<String> parts, String delimiter) {\n    if (parts == null || delimiter == null) {\n      throw new IllegalArgumentException(\"invalid inputs\");\n    }\n\n    List<String> cleaned = new ArrayList<>();\n    for (String part : parts) {\n      if (part == null) {\n        continue;\n      }\n      String trimmed = part.trim();\n      if (trimmed.isEmpty()) {\n        continue;\n      }\n      cleaned.add(trimmed);\n    }\n\n    return String.join(delimiter, cleaned);\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_006/StringJoinCard.java",
+      "content": "package com.javagym.cards.java_core_006;\n\nimport java.util.*;\n\npublic final class StringJoinCard {\n  public static String joinNonBlank(List<String> parts, String delimiter) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_006.StringJoinCardTest"
+}
+

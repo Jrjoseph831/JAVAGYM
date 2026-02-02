@@ -1,0 +1,32 @@
+{
+  "cardId": "java-core-001",
+  "title": "Build an id map with collision rules",
+  "description": "Turn a list of users into a map keyed by id. Handle duplicates deliberately (last wins) and return an unmodifiable map.",
+  "exampleSnippet": "package com.javagym.cards.java_core_001;\n\nimport java.util.*;\n\npublic final class UserMapCard {\n  public static Map<UUID, User> toUserMap(List<User> users) {\n    if (users == null) {\n      throw new IllegalArgumentException(\"users must not be null\");\n    }\n\n    Map<UUID, User> map = new LinkedHashMap<>();\n    for (User user : users) {\n      map.put(user.id(), user);\n    }\n\n    return Collections.unmodifiableMap(map);\n  }\n\n  public record User(UUID id, String email) {}\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_001/UserMapCard.java",
+      "content": "package com.javagym.cards.java_core_001;\n\nimport java.util.*;\n\npublic final class UserMapCard {\n  public static Map<UUID, User> toUserMap(List<User> users) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n\n  public record User(UUID id, String email) {}\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_001.UserMapCardTest",
+  "rules": {
+    "requiredAny": [
+      ["Collections.unmodifiableMap", "Map.copyOf"],
+      ["for (", "stream()"]
+    ],
+    "requiredAll": [
+      "IllegalArgumentException"
+    ],
+    "forbidden": [
+      "System.exit",
+      "Runtime.getRuntime"
+    ],
+    "notes": {
+      "requiredAny": "Use either Collections.unmodifiableMap(...) or Map.copyOf(...), and use either a loop or a stream.",
+      "requiredAll": "Throw IllegalArgumentException for invalid inputs.",
+      "forbidden": "Do not use process/system escape hatches."
+    }
+  }
+}

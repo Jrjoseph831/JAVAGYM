@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-011",
+  "title": "Retry an operation",
+  "description": "Retry a supplier up to N attempts. Validate inputs, retry on failure, and rethrow the last exception cleanly.",
+  "exampleSnippet": "package com.javagym.cards.java_core_011;\n\npublic final class RetryExecutorCard {\n\n  @FunctionalInterface\n  public interface CheckedSupplier<T> {\n    T get() throws Exception;\n  }\n\n  public static <T> T retry(int attempts, CheckedSupplier<T> op) {\n    if (attempts <= 0 || op == null) {\n      throw new IllegalArgumentException(\"invalid inputs\");\n    }\n\n    Exception last = null;\n    for (int i = 0; i < attempts; i++) {\n      try {\n        return op.get();\n      } catch (Exception e) {\n        last = e;\n      }\n    }\n\n    if (last instanceof RuntimeException runtime) {\n      throw runtime;\n    }\n    throw new RuntimeException(last);\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_011/RetryExecutorCard.java",
+      "content": "package com.javagym.cards.java_core_011;\n\npublic final class RetryExecutorCard {\n\n  @FunctionalInterface\n  public interface CheckedSupplier<T> {\n    T get() throws Exception;\n  }\n\n  public static <T> T retry(int attempts, CheckedSupplier<T> op) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.78 },
+  "testClass": "com.javagym.cards.java_core_011.RetryExecutorCardTest"
+}
+

@@ -1,0 +1,15 @@
+{
+  "cardId": "java-core-009",
+  "title": "Top N largest numbers",
+  "description": "Return the largest N numbers in descending order using a stream pipeline. Validate arguments up front.",
+  "exampleSnippet": "package com.javagym.cards.java_core_009;\n\nimport java.util.Comparator;\nimport java.util.List;\n\npublic final class TopNCard {\n  public static List<Integer> topN(List<Integer> numbers, int n) {\n    if (numbers == null || n < 0) {\n      throw new IllegalArgumentException(\"invalid inputs\");\n    }\n    return numbers.stream()\n        .sorted(Comparator.reverseOrder())\n        .limit(n)\n        .toList();\n  }\n}\n",
+  "starterFiles": [
+    {
+      "path": "src/main/java/com/javagym/cards/java_core_009/TopNCard.java",
+      "content": "package com.javagym.cards.java_core_009;\n\nimport java.util.*;\n\npublic final class TopNCard {\n  public static List<Integer> topN(List<Integer> numbers, int n) {\n    // TODO: implement\n    throw new UnsupportedOperationException(\"not implemented\");\n  }\n}\n"
+    }
+  ],
+  "drill": { "strictness": "copy", "similarityThreshold": 0.72 },
+  "testClass": "com.javagym.cards.java_core_009.TopNCardTest"
+}
+
